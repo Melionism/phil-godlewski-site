@@ -4,7 +4,7 @@ seoTitle: 'Who Owns BlackRock? Shareholders & Misconceptions Explained'
 description: 'Learn who owns BlackRock: public shareholders with no majority owner. Covers largest institutional holders, ownership vs AUM, and common misconceptions.'
 pubDate: 2026-12-07
 category: blackrock-aladdin
-tags: ["blackrock-aladdin"]
+tags: ["blackrock-aladdin", "future-of-money"]
 cta: rumble
 faq:
   - q: 'Who owns BlackRock?'
