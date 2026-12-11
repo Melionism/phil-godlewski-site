@@ -11,11 +11,12 @@ export const site = {
   name: 'Phil Godlewski',
   /** Домен подставится из SITE_URL при сборке; здесь — только для og:site_name */
   siteName: 'Phil Godlewski',
-  title: 'Phil Godlewski — Owner & Co-Founder of ATOM Ventures Group',
+  title: 'Phil Godlewski — Entrepreneur in Technology, Sports and AI',
   /** ≤170 символов */
   description:
-    'Phil Godlewski — owner and co-founder of ATOM Ventures Group. Ventures at the intersection of technology, sports, AI and design: JGGL, Blockchain Sports, Arteki.',
-  ogImage: '/img/og-default.jpg',
+    'Phil Godlewski — entrepreneur. Notes, videos and updates on technology, sports, AI and design, and the projects he follows: JGGL, Blockchain Sports, Arteki.',
+  /** ?v= — сбросить кэш превью в соцсетях после замены картинки (v2: без роли в ATOM, 2026-12-11) */
+  ogImage: '/img/og-default.jpg?v=2',
 };
 
 export const socials = {
@@ -48,7 +49,7 @@ export const blog = {
   heading: 'Notes from the ecosystem',
   title: 'Blog — Phil Godlewski on technology, sports, AI and design',
   description:
-    'Notes and updates from Phil Godlewski — owner and co-founder of ATOM Ventures Group — on technology, sports, AI, design and the ATOM ecosystem.',
+    'Notes and updates from Phil Godlewski on technology, sports, AI, design and the ATOM ecosystem.',
   cta: {
     heading: 'Follow Phil Godlewski',
     text: 'Project news, videos and updates — first on Phil’s channels.',
@@ -66,7 +67,7 @@ export const blog = {
 
 
 export const hero = {
-  eyebrow: 'Owner & Co-Founder of ATOM Ventures Group',
+  eyebrow: 'Entrepreneur',
   firstName: 'Phil',
   lastName: 'Godlewski',
   lead: 'Building ventures at the intersection of technology, sports, AI and design.',
@@ -74,24 +75,25 @@ export const hero = {
   secondaryCta: { label: 'Connect', href: '#contact' },
   /** Фоновое фото первого экрана (Phil справа, слева уходит в темноту). Файл в public/ */
   background: '/img/hero-phil.webp',
-  backgroundAlt: 'Phil Godlewski, owner and co-founder of ATOM Ventures Group',
+  backgroundAlt: 'Phil Godlewski',
 };
 
 export const profile = {
   label: 'Profile',
-  heading: 'Entrepreneur. Founder. Builder.',
+  heading: 'Entrepreneur. Builder.',
   text:
-    'Phil Godlewski is an entrepreneur, owner and co-founder of ATOM Ventures Group. His public profile brings together technology, sports, AI-driven products and creative design.',
+    'Phil Godlewski is an entrepreneur. His public profile brings together technology, sports, AI-driven products and creative design.',
   /** Короткие теги — редакционное обобщение из ТЗ, согласовать с персоной */
   tags: ['Technology', 'Sports', 'AI', 'Design'],
   /** Визуал справа от текста (маска, 3:4). Сгенерировано в Higgsfield, оригинал 4K в gen/hf/ */
   image: '/img/mask-portrait.webp',
 };
 
+/** Блок ATOM Ventures Group снят с главной 2026-12-11 по просьбе клиента (не позиционировать Фила как представителя группы); данные оставлены для истории */
 export const atom = {
   label: 'ATOM Ventures Group',
   heading: 'A venture platform connecting technology, sports, AI and creative industries.',
-  text: 'Phil Godlewski is the owner and co-founder of the group.',
+  text: '',
   logo: '/img/logos/atom-global.svg',
   logoAlt: 'ATOM Global',
   /** Четыре вертикали экосистемы (из one-pager ATOM) */
@@ -124,7 +126,7 @@ export const ecosystem = {
   label: 'Ecosystem',
   /** Фон секции: доска расследователя с красными нитями (21:9) */
   background: '/img/bg-evidence.webp',
-  heading: 'Projects across the ATOM ecosystem',
+  heading: 'Projects in focus',
   intro: 'Four connected directions — digital products, sports innovation, design and animation.',
   list: [
     {
@@ -212,7 +214,7 @@ export const follow = {
 export const contact = {
   label: 'Contact',
   heading: 'Let’s build what comes next.',
-  text: 'For business inquiries and partnerships, get in touch with the ATOM Ventures Group team.',
+  text: 'For business inquiries and partnerships, send a message on Instagram.',
   /**
    * Endpoint формы (Formspree / Web3Forms / свой). Пока пусто — форма не показывается,
    * остаётся кнопка на Instagram. Личный email на сайт не выводим (ТЗ, блок 8).
@@ -229,7 +231,6 @@ export const footer = {
 
 const navAll = [
   { label: 'Profile', href: '#profile' },
-  { label: 'ATOM', href: '#atom' },
   { label: 'Ecosystem', href: '#ecosystem' },
   { label: 'Focus', href: '#focus' },
   { label: 'Media', href: '#media' },

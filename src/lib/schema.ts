@@ -1,28 +1,20 @@
-import { site, socials, socialOrder, atom } from '../content/site';
+import { site, socials, socialOrder } from '../content/site';
 
 /**
- * Schema.org nodes for the home page. Person and Organization share ids so
- * Google reads them as one connected graph (Person worksFor Organization).
+ * Schema.org nodes for the home page. Person and WebSite share ids so
+ * Google reads them as one connected graph. Связь с ATOM Ventures Group
+ * (worksFor/founder) убрана 2026-12-11 по просьбе клиента.
  */
 export function homeSchema(origin: string) {
   const personId = `${origin}/#person`;
-  const orgId = `${origin}/#organization`;
   return [
     {
       '@type': 'Person',
       '@id': personId,
       name: site.name,
       url: `${origin}/`,
-      jobTitle: 'Owner & Co-Founder',
-      worksFor: { '@id': orgId },
+      jobTitle: 'Entrepreneur',
       sameAs: socialOrder.map((k) => socials[k].url),
-    },
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: 'ATOM Ventures Group',
-      url: atom.url,
-      founder: { '@id': personId },
     },
     {
       '@type': 'WebSite',

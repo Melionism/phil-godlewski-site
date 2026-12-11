@@ -31,10 +31,9 @@ ${(
 
   const body = `# Phil Godlewski
 
-> Entrepreneur, owner and co-founder of ATOM Ventures Group. Building ventures at the intersection of technology, sports, AI and design.
+> Entrepreneur. Notes, videos and updates on technology, sports, AI and design.
 
 Key facts:
-- Owner and co-founder of ATOM Ventures Group — a venture platform connecting technology, sports, AI and creative industries.
 - Public profile brings together technology, sports, AI-driven products and creative design.
 
 ## Projects
@@ -46,7 +45,7 @@ Key facts:
 
 ## Site
 
-- Home: single-page profile — profile, ATOM Ventures Group, ecosystem, focus areas, media, follow, contact.
+- Home: single-page profile — profile, projects, focus areas, media, follow, contact.
 ${blog}
 ## Social
 
