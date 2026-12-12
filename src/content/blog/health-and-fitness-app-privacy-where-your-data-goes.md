@@ -2,7 +2,7 @@
 title: 'Health and Fitness App Privacy: Where Your Data Goes'
 seoTitle: 'Health & Fitness App Privacy: Where Your Data Goes'
 description: 'Learn how fitness, period, and mental health apps collect your sensitive data outside HIPAA protections — and how to choose apps that respect your privacy.'
-pubDate: 2026-12-11
+pubDate: 2026-12-12
 category: privacy
 tags: ["privacy", "regulation"]
 cta: rumble
