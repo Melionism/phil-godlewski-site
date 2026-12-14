@@ -2,7 +2,7 @@
 title: 'CAPE Ratio and the Buffett Indicator: Uses and Limits'
 seoTitle: 'CAPE Ratio & Buffett Indicator: Uses & Limits'
 description: 'Learn how the CAPE ratio and Buffett Indicator measure stock market valuation, their historical signals, and why they fail at timing market crashes.'
-pubDate: 2026-12-13
+pubDate: 2026-12-14
 category: future-of-money
 tags: ["future-of-money", "regulation"]
 cta: rumble
