@@ -2,7 +2,7 @@
 title: 'The Iran War and the Midterms: Trump''s Claims and What Polls Show'
 seoTitle: 'Iran War Impact on 2026 Midterms: Trump Claims & Polls'
 description: 'How the Iran war figured in the 2026 midterms: Trump''s claims, polls at 31% approval, the gas-price spike, and what analysts said after the vote.'
-pubDate: 2026-12-13
+pubDate: 2026-12-14
 category: midterms-2026
 tags: ["elections-power", "regulation"]
 cta: rumble
