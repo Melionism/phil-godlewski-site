@@ -2,7 +2,7 @@
 title: 'Bank Secrecy and Its Limits: Who Can Access Your Records and When'
 seoTitle: 'Bank Secrecy: Who Can Access Your Records'
 description: 'Learn how the Bank Secrecy Act and financial privacy laws govern government access to your bank records, including CTRs, SARs, and legal process requirements.'
-pubDate: 2026-12-13
+pubDate: 2026-12-14
 category: privacy
 tags: ["privacy", "regulation"]
 cta: rumble
