@@ -3,7 +3,6 @@ title: 'How Salem Dropped 2000 Mules: The Apology and Withdrawal'
 seoTitle: 'Salem Apologizes, Withdraws 2000 Mules Film After Settlement'
 description: 'Salem Media Group apologized and withdrew Dinesh D''Souza''s 2000 Mules film in 2024 after settling a defamation lawsuit with Georgia voter Mark Andrews.'
 pubDate: 2026-12-22
-category: election-2020
 tags: ["2020-election", "media-critics", "elections-power"]
 cta: rumble
 faq:
