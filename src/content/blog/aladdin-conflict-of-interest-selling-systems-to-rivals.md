@@ -3,7 +3,6 @@ title: 'Aladdin Conflict of Interest: Selling Systems to Rivals'
 seoTitle: 'Aladdin Conflict of Interest: Selling to Rivals'
 description: 'BlackRock sells Aladdin to rival asset managers. That raises questions about data access, pricing, and a conflict of interest.'
 pubDate: 2026-12-24
-category: blackrock-aladdin
 tags: ["blackrock-aladdin", "regulation", "shadow-power", "future-of-money"]
 cta: rumble
 faq:
