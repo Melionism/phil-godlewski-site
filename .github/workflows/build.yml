@@ -1,0 +1,59 @@
+# Проверка сборки после каждого коммита. Сайт не деплоит — это делает поллер на atom-server (DEPLOY.md).
+# Одна статья с ошибкой в шапке останавливает всю сборку, и прод остаётся на старой версии:
+# здесь это видно сразу, с именем файла и поля.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Важен только последний коммит: он проверяет все статьи разом
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Site build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NO_COLOR: '1'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      SITE_URL: https://philgodlewski.link
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Версия Node — как в Dockerfile
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Build
+        id: build
+        shell: bash
+        run: npm run build 2>&1 | tee build.log
+
+      - name: Explain the failure
+        if: failure() && steps.build.outcome == 'failure'
+        shell: bash
+        run: |
+          errors=$(grep -m 10 -A 3 -E '\[(ERROR|[A-Za-z]+Error)\]' build.log || tail -n 30 build.log)
+          {
+            echo '### Сборка упала — сайт не обновится, пока это не исправить'
+            echo '```'
+            echo "$errors"
+            echo '```'
+            echo 'Правила полей — [docs/BLOG.md](https://github.com/Melionism/phil-godlewski-site/blob/main/docs/BLOG.md).'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=Site build failed::$(echo "$errors" | tr '\n' ' ' | cut -c 1-500)"
