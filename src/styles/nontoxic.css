@@ -180,15 +180,29 @@ a { color: inherit; }
 .back { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; margin-top: 32px; }
 .back a { display: inline-block; padding: 12px; font-weight: 500; text-underline-offset: 4px; }
 
+/* Desktop: the whole form fits a laptop screen without scrolling (Joy, 2026-12-28) */
 @media (min-width: 700px) {
-  .page--form { padding-top: 96px; }
-  .form { margin-top: 88px; }
-  .field { grid-template-columns: max-content 1fr; align-items: start; gap: 12px; }
-  .field label { width: 11.2em; font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 56px; white-space: nowrap; }
-  .button { margin-top: 72px; }
+  .page--form { max-width: 860px; padding-top: 64px; }
+  .page--form .lead { font-size: 1.75rem; line-height: 1.25; }
+  .form { margin-top: 44px; }
+  .field { grid-template-columns: max-content 1fr; align-items: start; gap: 12px; margin-bottom: 18px; }
+  .field label { width: 11.2em; font-size: 1.5rem; font-weight: 300; line-height: 46px; white-space: nowrap; }
+  .field input { height: 46px; font-size: 1.125rem; }
+  .page--form .button { min-width: 180px; margin-top: 36px; padding: 16px 32px; font-size: 1.125rem; }
+  .page--form .back { margin-top: 20px; }
 }
 
-/* ---------- Thank you / error ---------- */
+/* ---------- Thank you ---------- */
+.page--confirm { padding-top: 72px; }
+.page--confirm .lead + .lead { margin-top: 1.2em; }
+.page--confirm .back { margin-top: 56px; }
+@media (min-width: 700px) {
+  .page--confirm { max-width: 1140px; padding-top: 16vh; }
+  .page--confirm .lead { font-size: clamp(1.625rem, 2.9vw, 2.25rem); }
+}
+
+/* ---------- Error ---------- */
 .page--message { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; max-width: 900px; text-align: center; }
 .message__title { margin-bottom: 24px; font-size: clamp(2.75rem, 7.2vw, 4.75rem); font-weight: 300; line-height: 1.05; }
 .page--message .button { font-size: 1.125rem; }
+.page--message .lead a { overflow-wrap: anywhere; }
