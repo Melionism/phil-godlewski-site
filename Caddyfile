@@ -20,6 +20,7 @@
 
 	# Домен: philgodlewski.link (www -> apex)
 	@www host www.philgodlewski.link
+	@form path /api/nontoxic
 	@trailing path_regexp trailing ^(.+)/$
 	@asset path /_astro/*
 	@static path *.jpg *.jpeg *.png *.webp *.avif *.svg *.ico *.woff *.woff2 *.pdf
@@ -28,6 +29,8 @@
 	route {
 		respond /healthz "ok" 200
 		redir @www https://philgodlewski.link{uri} permanent
+		# Форма /nontoxic/customer — nontoxic-api/server.mjs в этом же контейнере
+		reverse_proxy @form 127.0.0.1:8081
 		redir @trailing {re.trailing.1} permanent
 		# /index.html — дубль главной; /blog/post.html — дубль /blog/post
 		redir /index.html / permanent

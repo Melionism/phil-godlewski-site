@@ -1,0 +1,48 @@
+---
+/** Форма клиента: уходит письмом через nontoxic-api/server.mjs */
+import Nontoxic from '../../layouts/Nontoxic.astro';
+---
+<Nontoxic
+  title="Get your 15% off coupon | Phil Godlewski"
+  description="Ready to place your first order? Leave your contact information and we will email you a link, instructions, and a 15% off coupon."
+  path="/nontoxic/customer"
+  variant="page--form"
+>
+    <h1 class="lead">If you are ready to place your first order as a customer, please provide your contact information below. We will email you a link, instructions, and a 15% off coupon.</h1>
+
+    <form class="form" id="customer-form" action="/api/nontoxic" method="post">
+      <div class="field">
+        <label for="name">First and Last Name:</label>
+        <div class="field__control">
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="name-error">
+          <p class="field__error" id="name-error" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="phone">Telephone Number:</label>
+        <div class="field__control">
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-describedby="phone-error">
+          <p class="field__error" id="phone-error" hidden></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email Address:</label>
+        <div class="field__control">
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+          <p class="field__error" id="email-error" hidden></p>
+        </div>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="hp_field">Leave this field empty</label>
+        <input id="hp_field" name="hp_field" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="form__error" id="form-error" role="alert" hidden></p>
+      <button class="button" type="submit">Submit</button>
+    </form>
+
+    <p class="back"><a href="/nontoxic">Back to home page</a> <a href="/privacy">Privacy policy</a></p>
+
+    <script>
+      import '../../scripts/nontoxic-form.js';
+    </script>
+</Nontoxic>

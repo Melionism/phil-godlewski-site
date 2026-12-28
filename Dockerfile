@@ -18,6 +18,9 @@ RUN npm run build && test -f dist/index.html || (echo "FATAL: dist/index.html mi
 
 # ---------- serve ----------
 FROM caddy:2.11-alpine
+# Node — только для формы /nontoxic/customer, страницы раздаёт Caddy
+RUN apk add --no-cache nodejs
+COPY nontoxic-api/server.mjs /app/nontoxic-api.mjs
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/dist /srv
 # Редиректы из aliases статей — конфиг Caddy, а не публичный файл
@@ -26,3 +29,6 @@ RUN caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
   CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+
+# Обработчик формы перезапускается сам; если он упал, сайт продолжает работать
+CMD ["sh", "-c", "(while :; do node /app/nontoxic-api.mjs; echo 'customer form: exited, restarting' >&2; sleep 2; done) & exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile"]

@@ -1,0 +1,64 @@
+---
+/** Сплеш-страница Pure Haven: форма клиента и два календаря OnceHub (ТЗ клиента, 2026-12-27) */
+import Nontoxic from '../../layouts/Nontoxic.astro';
+import helicopter from '../../assets/nontoxic/phil-helicopter.webp';
+import bottle from '../../assets/nontoxic/spray-bottle.webp';
+import phone from '../../assets/nontoxic/lady-on-phone.webp';
+import beach from '../../assets/nontoxic/people-at-beach.webp';
+import usa from '../../assets/nontoxic/flag-usa.svg';
+import canada from '../../assets/nontoxic/flag-canada.svg';
+---
+<Nontoxic
+  title="Your nontoxic journey starts here | Phil Godlewski"
+  description="Take your first step toward a cleaner life. Get a 15% off coupon, ask our team a question, or join as an advocate."
+  path="/nontoxic"
+>
+    <header class="hero">
+      <img class="hero__photo" src={helicopter.src} width="960" height="960" alt="Phil Godlewski giving a thumbs up in a helicopter" fetchpriority="high">
+      <h1 class="hero__title"><span>Your</span> <span>nontoxic</span> <span>journey</span> <span>starts here.</span></h1>
+    </header>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 class="steps__title" id="steps-title">Take your first step toward a cleaner life...</h2>
+      <ul class="cards">
+        <li>
+          <a class="card" href="/nontoxic/customer">
+            <img class="card__photo" src={bottle.src} width="459" height="459" alt="">
+            <span class="card__text">
+              <strong class="card__title">I’m ready to get started as a customer.</strong>
+              <em class="card__cta">Click Here to receive a 15% off coupon and a link to start shopping.</em>
+              <span class="flags">
+                <img src={usa.src} width="76" height="40" alt="USA">
+                <img src={canada.src} width="80" height="40" alt="Canada">
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://oncehub.com/PAGE-E127143280">
+            <img class="card__photo" src={phone.src} width="418" height="418" alt="">
+            <span class="card__text">
+              <strong class="card__title">I have questions before I place my first customer order.</strong>
+              <em class="card__cta">Click Here to schedule a call with our team.</em>
+              <span class="flags">
+                <img src={usa.src} width="76" height="40" alt="USA">
+                <img src={canada.src} width="80" height="40" alt="Canada">
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://oncehub.com/PAGE-939EDE6689">
+            <img class="card__photo" src={beach.src} width="408" height="408" alt="">
+            <span class="card__text">
+              <strong class="card__title">I would like to join as an advocate and share about the products with my friends &amp; family.</strong>
+              <em class="card__cta">Click Here to schedule a call with our team.</em>
+              <span class="flags">
+                <img src={usa.src} width="76" height="40" alt="USA">
+              </span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+</Nontoxic>

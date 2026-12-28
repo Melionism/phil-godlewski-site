@@ -42,6 +42,10 @@ SITE_URL=https://<домен> npm run build
 
 301 со старых адресов статей: при сборке из `aliases` генерируется `dist/redirects.caddy`, Dockerfile переносит его в `/etc/caddy/`, Caddyfile подключает через `import`. При деплое без Docker эти редиректы нужно настроить на своём прокси.
 
+## Форма /nontoxic/customer
+
+В том же контейнере рядом с Caddy работает `nontoxic-api/server.mjs`: Caddy передаёт ему `POST /api/nontoxic`, он отправляет письмо через Resend. Переменные `RESEND_API_KEY` и `MAIL_FROM` задаются в Coolify — см. `nontoxic-api/README.md`. Без них страницы работают, но форма показывает посетителю ошибку и адрес почты.
+
 ## Аналитика
 
 GA4 подключается заполнением `analytics.gaId` в `src/content/site.ts`. После этого в GA4: отметить `social_click` как ключевое событие (Admin → Events), при желании зарегистрировать custom dimensions `channel` и `placement`.

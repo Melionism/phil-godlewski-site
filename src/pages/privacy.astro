@@ -1,8 +1,9 @@
 ---
 /**
  * Политика конфиденциальности (ТЗ, SEC-6), от имени Фила. Текст согласован клиентом 2026-11-03.
- * Описывает только то, что реально есть на сайте: GA4 с Consent Mode, Яндекс.Метрика с Вебвизором, без рекламы и форм.
+ * Описывает только то, что реально есть на сайте: GA4 с Consent Mode, Яндекс.Метрика с Вебвизором, форма /nontoxic/customer (без счётчиков), без рекламы.
  * Абзац о Метрике добавлен 2026-11-04 вместе со счётчиком — требует согласования клиентом.
+ * Раздел Contact form добавлен 2026-12-28 вместе с формой Pure Haven — требует согласования клиентом.
  */
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
@@ -26,7 +27,7 @@ import { site, analytics } from '../content/site';
       {analytics.metrikaId > 0 && (
         <p>
           We also use Yandex Metrica for the same purpose. It sets cookies, processes your IP address and device information,
-          and records anonymised replays of how pages are scrolled and clicked (Session Replay). The site has no forms, so no typed text is recorded.
+          and records anonymised replays of how pages are scrolled and clicked (Session Replay). Analytics is not used on the Pure Haven pages, so nothing you type in the form there is recorded.
           Yandex Metrica is provided by Yandex and its data may be processed outside your country.
         </p>
       )}
@@ -38,8 +39,14 @@ import { site, analytics } from '../content/site';
       ) : (
         <p>The site currently does not use analytics cookies.</p>
       )}
+      <h2>Contact form</h2>
+      <p>
+        The customer form on the <a href="/nontoxic">Pure Haven page</a> asks for your name, telephone number and email address.
+        We use them to contact you and to send the link, instructions and coupon you asked for.
+        The form is delivered to our team by email through Resend, an email delivery service. This website does not keep a copy.
+      </p>
       <h2>External links</h2>
-      <p>Links to Instagram, Threads, Rumble, Telegram, Locals and project websites open third-party services with their own privacy policies.</p>
+      <p>Links to Instagram, Threads, Rumble, Telegram, Locals, OnceHub calendars and project websites open third-party services with their own privacy policies.</p>
       <h2>Server logs</h2>
       <p>Our hosting and content delivery network keep standard technical request logs (IP address, time, requested page) for security and reliability.</p>
     </div>

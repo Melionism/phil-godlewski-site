@@ -39,6 +39,9 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      - name: Form handler tests
+        run: node --test nontoxic-api/server.test.mjs
+
       - name: Build
         id: build
         shell: bash
